@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&display=swap');
+
+:root {
+
+  --dark: #1b1b1b;
+  --light: #f5f1e8;
+  --gold: #d4af37;
+  --brown: #c96b3b;
+}
+
+* {
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+
+  font-family: sans-serif;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+  width: 100%;
+
+  background: var(--dark);
+
+  color: var(--light);
+
+  position: sticky;
+  top: 0;
+
+  z-index: 1000;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.nav-container {
+
+  max-width: 1200px;
+
+  margin: auto;
+
+  padding: 0 20px;
+
+  height: 80px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+
+  font-size: 2rem;
+
+  font-weight: bold;
+
+  font-family: 'Noto Sans Kannada', sans-serif;
+
+  color: var(--light);
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.nav-links {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 30px;
+
+  list-style: none;
+}
+
+.nav-links li {
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+
+  color: var(--gold);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.login-btn {
+
+  padding: 10px 22px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: var(--brown);
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+
+  background: var(--gold);
+
+  color: black;
+}
+
+/* =========================
+   MENU BUTTON
+========================= */
+
+.menu-btn {
+
+  display: none;
+
+  font-size: 2rem;
+
+  cursor: pointer;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .nav-links {
+
+    gap: 20px;
+  }
+
+  .logo {
+
+    font-size: 1.7rem;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .menu-btn {
+
+    display: block;
+  }
+
+  .nav-links {
+
+    position: absolute;
+
+    top: 80px;
+    left: -100%;
+
+    width: 100%;
+
+    background: var(--dark);
+
+    flex-direction: column;
+
+    padding: 30px 0;
+
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+
+    left: 0;
+  }
+
+  .logo {
+
+    font-size: 1.5rem;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .logo {
+
+    font-size: 1.2rem;
+  }
+
+  .nav-links {
+
+    gap: 18px;
+  }
+
+  .login-btn {
+
+    padding: 8px 18px;
+  }
+}

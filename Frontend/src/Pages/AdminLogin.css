@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+
+  --dark: #161616;
+  --gold: #d4af37;
+  --light: #f5f1e8;
+  --brown: #c96b3b;
+}
+
+* {
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.admin-page {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.75),
+      rgba(0,0,0,0.75)
+    ),
+    url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1600&auto=format&fit=crop');
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 30px;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.admin-card {
+
+  width: 100%;
+
+  max-width: 1100px;
+
+  background: rgba(22,22,22,0.92);
+
+  border: 1px solid rgba(212,175,55,0.2);
+
+  border-radius: 25px;
+
+  overflow: hidden;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   LEFT
+========================= */
+
+.admin-left {
+
+  padding: 70px 50px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.3),
+      rgba(0,0,0,0.5)
+    );
+}
+
+.admin-left h1 {
+
+  font-size: 3.5rem;
+
+  color: var(--gold);
+
+  margin-bottom: 25px;
+
+  font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+.admin-left p {
+
+  color: #dddddd;
+
+  line-height: 1.9;
+
+  font-size: 1rem;
+}
+
+/* =========================
+   RIGHT
+========================= */
+
+.admin-right {
+
+  padding: 70px 50px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.admin-right form {
+
+  width: 100%;
+
+  max-width: 380px;
+}
+
+.admin-right h2 {
+
+  color: var(--light);
+
+  font-size: 2.3rem;
+
+  margin-bottom: 35px;
+
+  text-align: center;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-box {
+
+  margin-bottom: 25px;
+}
+
+.input-box input {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  background: rgba(255,255,255,0.06);
+
+  border-radius: 12px;
+
+  color: white;
+
+  font-size: 1rem;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.input-box input::placeholder {
+
+  color: #cfcfcf;
+}
+
+.input-box input:focus {
+
+  border-color: var(--gold);
+
+  box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.admin-right button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: var(--brown);
+
+  color: white;
+
+  font-size: 1rem;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.admin-right button:hover {
+
+  background: var(--gold);
+
+  color: black;
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .admin-card {
+
+    grid-template-columns: 1fr;
+  }
+
+  .admin-left,
+  .admin-right {
+
+    padding: 50px 35px;
+  }
+
+  .admin-left {
+
+    text-align: center;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .admin-page {
+
+    padding: 20px;
+  }
+
+  .admin-left h1 {
+
+    font-size: 2.5rem;
+  }
+
+  .admin-right h2 {
+
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .admin-left,
+  .admin-right {
+
+    padding: 35px 20px;
+  }
+
+  .admin-left h1 {
+
+    font-size: 2rem;
+  }
+
+  .admin-left p {
+
+    font-size: 0.92rem;
+  }
+
+  .input-box input {
+
+    padding: 14px;
+  }
+}

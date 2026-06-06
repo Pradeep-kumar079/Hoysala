@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+
+  --dark: #1b1b1b;
+  --light: #f5f1e8;
+  --gold: #d4af37;
+  --brown: #c96b3b;
+}
+
+* {
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+
+  font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.categories-section {
+
+  width: 100%;
+
+  padding: 70px 20px;
+
+  background: #f8f8f8;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.category-title {
+
+  text-align: center;
+
+  font-size: 2.5rem;
+
+  margin-bottom: 50px;
+
+  color: var(--dark);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.categories-container {
+
+  max-width: 1300px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 30px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.category-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+
+  transition: 0.4s;
+}
+
+.category-card:hover {
+
+  transform: translateY(-8px);
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+.category-card img {
+
+  width: 100%;
+
+  height: 300px;
+
+  object-fit: cover;
+
+  display: block;
+
+  transition: 0.5s;
+}
+
+.category-card:hover img {
+
+  transform: scale(1.08);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.category-overlay {
+
+  position: absolute;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  padding: 20px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,0.85)
+  );
+
+  color: white;
+}
+
+.category-overlay h3 {
+
+  font-size: 1.4rem;
+
+  font-weight: 600;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 992px) {
+
+  .categories-container {
+
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .category-title {
+
+    font-size: 2rem;
+  }
+
+  .categories-container {
+
+    grid-template-columns: 1fr;
+  }
+
+  .category-card img {
+
+    height: 250px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .categories-section {
+
+    padding: 50px 15px;
+  }
+
+  .category-title {
+
+    font-size: 1.7rem;
+  }
+
+  .category-overlay h3 {
+
+    font-size: 1.1rem;
+  }
+}

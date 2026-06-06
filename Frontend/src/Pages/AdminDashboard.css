@@ -1,0 +1,456 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-sidebar: #0f172a;
+  --bg-card: #ffffff;
+  --bg-input: #f1f5f9;
+  
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+  
+  --accent-gold: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-success: #10b981;
+  --accent-blue: #3b82f6;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. LAYOUT ARCHITECTURE
+   ========================================================================== */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==========================================================================
+   3. SIDEBAR STYLES
+   ========================================================================== */
+.sidebar {
+  width: 280px;
+  background: var(--bg-sidebar);
+  color: var(--text-white);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: var(--transition);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.1);
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--accent-gold);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #94a3b8;
+  transition: var(--transition);
+}
+
+.sidebar ul li:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-white);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   4. MAIN CONTENT & TOPBAR
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  gap: 20px;
+}
+
+.topbar h1 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.time {
+  margin-top: 6px;
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-user {
+  background: var(--bg-card);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #e2e8f0;
+}
+
+/* Buttons */
+.logout-btn {
+  padding: 12px 22px;
+  border: none;
+  background: var(--accent-danger);
+  color: var(--text-white);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.logout-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================================================
+   5. KPIS STATS CARDS
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid #f1f5f9;
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.card h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   6. INTERACTIVE FORMS & COMPONENT BLOCKS
+   ========================================================================== */
+.table-section {
+  margin-top: 32px;
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid #f1f5f9;
+}
+
+.table-section h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  position: relative;
+  padding-left: 12px;
+}
+
+.table-section h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  height: 20px;
+  width: 4px;
+  background: var(--accent-blue);
+  border-radius: 2px;
+}
+
+/* Uniform Form Inputs styling */
+.table-section input[type="text"],
+.table-section input[type="number"],
+.table-section select {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+}
+
+.table-section input:focus,
+.table-section select:focus {
+  border-color: var(--accent-blue);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+/* File Field Clean Up */
+.table-section input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.table-section input[type="file"]::file-selector-button {
+  background: #e2e8f0;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-right: 12px;
+  transition: var(--transition);
+}
+
+.table-section input[type="file"]::file-selector-button:hover {
+  background: #cbd5e1;
+}
+
+/* ==========================================================================
+   7. TABLE PRESENTATION LAYERS
+   ========================================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+table th {
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 16px;
+  text-align: left;
+  border-bottom: 2px solid #edf2f7;
+}
+
+table td {
+  padding: 16px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Embedded Table Buttons */
+table button {
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+table td:nth-last-child(2) button { /* Edit button style variation */
+  color: var(--accent-blue);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+table td:nth-last-child(2) button:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+table td:last-child button { /* Delete button style variation */
+  color: var(--accent-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+table td:last-child button:hover {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* ==========================================================================
+   8. MOBILE RESPONSIVE DRAWERS & INTERFACES
+   ========================================================================== */
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: var(--bg-sidebar);
+  color: var(--text-white);
+  border: none;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  font-size: 1.3rem;
+  z-index: 1001;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Tablet Rescaling Layouts */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 30px;
+  }
+  
+  .table-section {
+    padding: 24px;
+  }
+}
+
+/* Mobile Adaptive Layers */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Structural Shift to absolute modal drawer sliding out */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    z-index: 1000;
+    overflow-y: auto;
+    padding-top: 90px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  /* Push content down to avoid menu button masking header */
+  .main-content {
+    width: 100%;
+    padding: 96px 20px 30px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .top-right {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  /* Safe Scroll wrappers around dense dynamic tables */
+  .table-section {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar h1 {
+    font-size: 1.5rem;
+  }
+
+  .top-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-user {
+    text-align: center;
+  }
+}
