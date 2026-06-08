@@ -6,6 +6,6 @@ const {
   adminLoginController,
 } = require("../controllers/adminLoginController");
 
-router.post("/admin/login", adminLoginController);
+router.post("/login", adminLoginController);
 
 module.exports = router;

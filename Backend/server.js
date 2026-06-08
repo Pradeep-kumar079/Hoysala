@@ -54,12 +54,12 @@ app.use(
 ====================== */
 
 app.use(
-  "/api",
+  "/api/admin",
   require("./routes/adminRoutes")
 );
 
 app.use(
-  "/api",
+  "/api/users",
   require("./routes/userRoutes")
 );
 
