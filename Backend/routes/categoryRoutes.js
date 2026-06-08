@@ -1,62 +1,24 @@
-const express =
-  require("express");
+const express = require("express");
+const router = express.Router();
 
-const router =
-  express.Router();
+const upload = require("../middleware/upload");
 
-const Category =
-  require("../models/Category");
-
-const upload =
-  require("../middleware/upload");
+const {
+  addCategory,
+  getCategories,
+} = require("../controllers/categoryController");
 
 /* ADD CATEGORY */
-
 router.post(
-
   "/add-category",
-
   upload.single("image"),
-
-  async (req, res) => {
-
-    try {
-
-      const category =
-        await Category.create({
-
-          name:
-            req.body.name,
-
-          image:
-            req.file.filename,
-
-        });
-
-      res.json(category);
-
-    } catch (error) {
-
-      console.log(error);
-
-    }
-
-  }
-
+  addCategory
 );
 
 /* GET CATEGORIES */
-
 router.get(
   "/categories",
-  async (req, res) => {
-
-    const categories =
-      await Category.find();
-
-    res.json(categories);
-
-  }
+  getCategories
 );
 
 module.exports = router;

@@ -58,7 +58,7 @@ const AdminLogin = () => {
       const response =
         await axios.post(
 
-          "http://localhost:5000/admin/login",
+          "http://localhost:5000/api/admin/login",
 
           formData
 
