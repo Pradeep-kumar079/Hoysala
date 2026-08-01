@@ -1,38 +1,41 @@
 /* ==========================================================================
    1. VARIABLES & RESET
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Hubballi&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-primary: #f8fafc;
-  --bg-sidebar: #0f172a;
-  --bg-card: #ffffff;
-  --bg-input: #f1f5f9;
+  --bg-primary: #121214;
+  --bg-sidebar: #0d0d0f;
+  --bg-card: rgba(24, 24, 27, 0.45);
+  --bg-input: rgba(18, 18, 20, 0.7);
   
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --text-white: #ffffff;
+  --text-main: #fbf9f4;
+  --text-muted: rgba(251, 249, 244, 0.65);
+  --text-white: #fbf9f4;
   
-  --accent-gold: #f59e0b;
+  --accent-gold: #d4af37;
+  --accent-gold-gradient: linear-gradient(135deg, #f4d068 0%, #d4af37 50%, #aa7e18 100%);
+  --hoysala-border: rgba(212, 175, 55, 0.18);
+  
   --accent-danger: #ef4444;
   --accent-success: #10b981;
-  --accent-blue: #3b82f6;
+  --accent-blue: #d4af37;
   
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.6);
   
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Outfit', sans-serif;
 }
 
 body {
@@ -48,6 +51,7 @@ body {
   display: flex;
   min-height: 100vh;
   position: relative;
+  background-color: var(--bg-primary);
 }
 
 /* ==========================================================================
@@ -62,16 +66,21 @@ body {
   flex-direction: column;
   flex-shrink: 0;
   transition: var(--transition);
-  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.1);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+  border-right: 1px solid var(--hoysala-border);
 }
 
 .sidebar h2 {
+  font-family: 'Hubballi', 'Noto Serif Kannada', serif;
   text-align: center;
   margin-bottom: 40px;
   color: var(--accent-gold);
-  font-size: 1.75rem;
+  font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: 0.5px;
+  background: var(--accent-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .sidebar ul {
@@ -82,20 +91,22 @@ body {
   padding: 14px 18px;
   margin-bottom: 8px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(251, 249, 244, 0.02);
+  border: 1px solid transparent;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: rgba(251, 249, 244, 0.7);
   transition: var(--transition);
 }
 
 .sidebar ul li:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-white);
+  background: rgba(212, 175, 55, 0.05);
+  border-color: rgba(212, 175, 55, 0.15);
+  color: var(--accent-gold);
   transform: translateX(4px);
 }
 
@@ -116,24 +127,27 @@ body {
   align-items: center;
   margin-bottom: 36px;
   gap: 20px;
+  border-bottom: 1px solid var(--hoysala-border);
+  padding-bottom: 24px;
 }
 
 .topbar h1 {
-  font-size: 1.85rem;
-  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 700;
   color: var(--text-main);
 }
 
 .date {
   color: var(--text-muted);
   font-size: 0.9rem;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .time {
   margin-top: 6px;
   color: var(--accent-gold);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
 }
 
@@ -144,33 +158,36 @@ body {
 }
 
 .admin-user {
-  background: var(--bg-card);
+  background: var(--bg-sidebar);
   padding: 10px 18px;
   border-radius: var(--radius-md);
   font-weight: 500;
   font-size: 0.9rem;
   box-shadow: var(--shadow-sm);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--hoysala-border);
+  color: rgba(251, 249, 244, 0.85);
 }
 
 /* Buttons */
 .logout-btn {
   padding: 12px 22px;
-  border: none;
-  background: var(--accent-danger);
-  color: var(--text-white);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--accent-gold-gradient);
+  color: #121214;
   border-radius: var(--radius-md);
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.85rem;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .logout-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold) 100%);
 }
 
 /* ==========================================================================
@@ -188,28 +205,32 @@ body {
   padding: 24px;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--hoysala-border);
   transition: var(--transition);
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.08);
 }
 
 .card h3 {
   color: var(--text-muted);
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   margin-bottom: 10px;
 }
 
 .card h1 {
-  font-size: 2.25rem;
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
   font-weight: 700;
-  color: var(--text-main);
+  background: var(--accent-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ==========================================================================
@@ -221,15 +242,17 @@ body {
   padding: 32px;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  border: 1px solid #f1f5f9;
+  border: 1px solid var(--hoysala-border);
 }
 
 .table-section h2 {
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
   margin-bottom: 24px;
   position: relative;
-  padding-left: 12px;
+  padding-left: 16px;
+  color: var(--text-main);
 }
 
 .table-section h2::before {
@@ -239,7 +262,7 @@ body {
   top: 4px;
   height: 20px;
   width: 4px;
-  background: var(--accent-blue);
+  background: var(--accent-gold-gradient);
   border-radius: 2px;
 }
 
@@ -250,7 +273,7 @@ body {
   width: 100%;
   padding: 12px 16px;
   margin-bottom: 16px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--hoysala-border);
   background: var(--bg-input);
   border-radius: var(--radius-sm);
   font-size: 0.95rem;
@@ -261,9 +284,14 @@ body {
 
 .table-section input:focus,
 .table-section select:focus {
-  border-color: var(--accent-blue);
-  background: var(--bg-card);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  border-color: var(--accent-gold);
+  background: rgba(18, 18, 20, 0.9);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+.table-section select option {
+  background-color: var(--bg-sidebar);
+  color: var(--text-main);
 }
 
 /* File Field Clean Up */
@@ -276,8 +304,9 @@ body {
 }
 
 .table-section input[type="file"]::file-selector-button {
-  background: #e2e8f0;
-  border: none;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--hoysala-border);
+  color: var(--accent-gold);
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -286,7 +315,8 @@ body {
 }
 
 .table-section input[type="file"]::file-selector-button:hover {
-  background: #cbd5e1;
+  background: var(--accent-gold);
+  color: #121214;
 }
 
 /* ==========================================================================
@@ -299,23 +329,27 @@ table {
 }
 
 table th {
-  background: #f8fafc;
+  background: var(--bg-sidebar);
   color: var(--text-muted);
   font-weight: 600;
   font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   padding: 16px;
   text-align: left;
-  border-bottom: 2px solid #edf2f7;
+  border-bottom: 2px solid var(--hoysala-border);
 }
 
 table td {
   padding: 16px;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--hoysala-border);
   font-size: 0.95rem;
   color: var(--text-main);
   vertical-align: middle;
+}
+
+table tr:hover td {
+  background: rgba(251, 249, 244, 0.01);
 }
 
 table tr:last-child td {
@@ -325,22 +359,25 @@ table tr:last-child td {
 /* Embedded Table Buttons */
 table button {
   padding: 6px 14px;
-  border: 1px solid #cbd5e1;
-  background: var(--bg-card);
+  border: 1px solid var(--hoysala-border);
+  background: var(--bg-sidebar);
+  color: var(--text-main);
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
 }
 
 table td:nth-last-child(2) button { /* Edit button style variation */
-  color: var(--accent-blue);
-  border-color: rgba(59, 130, 246, 0.3);
+  color: var(--accent-gold);
+  border-color: rgba(212, 175, 55, 0.3);
 }
 
 table td:nth-last-child(2) button:hover {
-  background: rgba(59, 130, 246, 0.05);
+  background: var(--accent-gold);
+  color: #121214;
+  border-color: var(--accent-gold);
 }
 
 table td:last-child button { /* Delete button style variation */
@@ -349,7 +386,9 @@ table td:last-child button { /* Delete button style variation */
 }
 
 table td:last-child button:hover {
-  background: rgba(239, 68, 68, 0.05);
+  background: var(--accent-danger);
+  color: white;
+  border-color: var(--accent-danger);
 }
 
 /* ==========================================================================
@@ -361,15 +400,15 @@ table td:last-child button:hover {
   top: 20px;
   left: 20px;
   background: var(--bg-sidebar);
-  color: var(--text-white);
-  border: none;
+  color: var(--accent-gold);
+  border: 1px solid var(--hoysala-border);
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
   font-size: 1.3rem;
   z-index: 1001;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Tablet Rescaling Layouts */
@@ -453,4 +492,40 @@ table td:last-child button:hover {
   .admin-user {
     text-align: center;
   }
+}
+
+/* ==========================================================================
+   9. STATUS PILLS & LABELS
+   ========================================================================== */
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.status-pill.pending {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--accent-gold);
+}
+
+.status-pill.shipped {
+  background: rgba(30, 144, 255, 0.12);
+  border: 1px solid rgba(30, 144, 255, 0.3);
+  color: #1e90ff;
+}
+
+.status-pill.completed {
+  background: rgba(46, 125, 50, 0.12);
+  border: 1px solid rgba(46, 125, 50, 0.3);
+  color: #4caf50;
+}
+
+.status-pill.cancelled {
+  background: rgba(239, 83, 80, 0.12);
+  border: 1px solid rgba(239, 83, 80, 0.3);
+  color: #ef5350;
 }

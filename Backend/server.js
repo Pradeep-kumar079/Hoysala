@@ -28,11 +28,13 @@ app.use("/uploads",express.static("uploads"));
 /* =======ROUTES=========== */
 app.use("/api/admin", require("./routes/adminRoutes"));
 
-app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api", require("./routes/userRoutes"));
 
 app.use("/api", require("./routes/categoryRoutes"));
 
 app.use("/api", require("./routes/productRoutes"));
+
+app.use("/api", require("./routes/orderRoutes"));
 
 
 

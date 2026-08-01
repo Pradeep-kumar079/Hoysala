@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
@@ -14,7 +14,8 @@ const AdminDashboard = () => {
   const [users, setUsers] = useState([]);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [revenue, setRevenue] = useState(0); // Added Revenue State
+  const [orders, setOrders] = useState([]);
+  const [revenue, setRevenue] = useState(0);
   
   // Category Form State
   const [category, setCategory] = useState("");
@@ -44,13 +45,6 @@ const AdminDashboard = () => {
       setTime(new Date());
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    fetchUsers();
-    fetchCategories();
-    fetchProducts();
-    fetchRevenue(); // Fetch revenue on mount
   }, []);
 
   /* ======================
@@ -85,17 +79,32 @@ const AdminDashboard = () => {
 
   const fetchRevenue = async () => {
     try {
-      // Make sure this endpoint exists in your backend!
-      // It should return the total revenue amount.
       const response = await axios.get("http://localhost:5000/api/revenue");
-      
-      // Assuming the backend returns an object like { total: 145000 } or just the number
       const totalRevenue = response.data.total || response.data || 0;
       setRevenue(totalRevenue);
     } catch (error) {
       console.error("Error fetching revenue:", error);
     }
   };
+
+  const fetchOrders = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/api/orders");
+      setOrders(response.data);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+    }
+  };
+
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchUsers();
+      fetchCategories();
+      fetchProducts();
+      fetchRevenue();
+      fetchOrders();
+    });
+  }, []);
 
   /* ======================
       ACTIONS (CRUD)
@@ -174,6 +183,31 @@ const AdminDashboard = () => {
       fetchProducts();
     } catch (error) {
       console.error(error);
+    }
+  };
+
+  const handleUpdateStatus = async (orderId, newStatus) => {
+    try {
+      await axios.put(`http://localhost:5000/api/orders/${orderId}`, {
+        status: newStatus
+      });
+      alert(`Order status updated to ${newStatus}`);
+      fetchOrders();
+      fetchRevenue();
+    } catch (error) {
+      console.error("Error updating order status:", error);
+    }
+  };
+
+  const handleDeleteOrder = async (orderId) => {
+    if (!window.confirm("Are you sure you want to delete this order?")) return;
+    try {
+      await axios.delete(`http://localhost:5000/api/orders/${orderId}`);
+      alert("Order deleted successfully");
+      fetchOrders();
+      fetchRevenue();
+    } catch (error) {
+      console.error("Error deleting order:", error);
     }
   };
 
@@ -284,9 +318,12 @@ const AdminDashboard = () => {
             <h1>{products.length}</h1>
           </div>
           <div className="card">
+            <h3>Total Orders</h3>
+            <h1>{orders.length}</h1>
+          </div>
+          <div className="card">
             <h3>Revenue</h3>
-            {/* Added toLocaleString for proper Indian Rupee formatting */}
-            <h1>₹{Number(revenue).toLocaleString('en-IN')}</h1>
+            <h1>₹{Number(revenue).toLocaleString("en-IN")}</h1>
           </div>
         </div>
 
@@ -385,6 +422,127 @@ const AdminDashboard = () => {
                   </td>
                 </tr>
               ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* ORDERS TABLE */}
+        <div className="table-section">
+          <h2>Customer Orders (COD)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Contact & Address</th>
+                <th>Items Ordered</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.length > 0 ? (
+                orders.map((ord) => (
+                  <tr key={ord._id}>
+                    <td>
+                      <small style={{ fontFamily: "monospace", color: "var(--hoysala-gold)" }}>
+                        {ord._id}
+                      </small>
+                    </td>
+                    <td>
+                      <strong>{ord.user?.name}</strong>
+                      <br />
+                      <small style={{ color: "rgba(251, 249, 244, 0.6)" }}>{ord.user?.email}</small>
+                    </td>
+                    <td>
+                      📞 {ord.shippingAddress?.phone}
+                      <br />
+                      📍 {ord.shippingAddress?.street}, {ord.shippingAddress?.city} - {ord.shippingAddress?.pincode}
+                    </td>
+                    <td>
+                      <ul style={{ paddingLeft: "14px", margin: 0 }}>
+                        {ord.items.map((it, i) => (
+                          <li key={i} style={{ fontSize: "0.85rem", marginBottom: "4px" }}>
+                            {it.title} x {it.quantity} (₹{it.price})
+                            {Object.keys(it.customization || {}).length > 0 && (
+                              <div style={{ fontSize: "0.75rem", color: "var(--hoysala-gold)" }}>
+                                {Object.entries(it.customization).map(([k, v]) => `${k}: ${v}`).join(" | ")}
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td style={{ fontFamily: "var(--hoysala-font-serif)", fontWeight: "bold" }}>
+                      ₹{ord.totalAmount}
+                    </td>
+                    <td>
+                      <span className={`status-pill ${ord.status.toLowerCase()}`}>
+                        {ord.status}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                        <button
+                          style={{
+                            fontSize: "0.75rem",
+                            padding: "6px 10px",
+                            backgroundColor: "rgba(212,175,55,0.15)",
+                            color: "var(--hoysala-gold)",
+                            border: "1px solid var(--hoysala-border)"
+                          }}
+                          onClick={() => handleUpdateStatus(ord._id, "Shipped")}
+                        >
+                          Ship
+                        </button>
+                        <button
+                          style={{
+                            fontSize: "0.75rem",
+                            padding: "6px 10px",
+                            backgroundColor: "rgba(46,125,50,0.15)",
+                            color: "#4caf50",
+                            border: "1px solid rgba(46,125,50,0.3)"
+                          }}
+                          onClick={() => handleUpdateStatus(ord._id, "Completed")}
+                        >
+                          Complete
+                        </button>
+                        <button
+                          style={{
+                            fontSize: "0.75rem",
+                            padding: "6px 10px",
+                            backgroundColor: "rgba(239,83,80,0.15)",
+                            color: "#ef5350",
+                            border: "1px solid rgba(239,83,80,0.3)"
+                          }}
+                          onClick={() => handleUpdateStatus(ord._id, "Cancelled")}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          style={{
+                            fontSize: "0.75rem",
+                            padding: "6px 10px",
+                            backgroundColor: "rgba(211,47,47,0.3)",
+                            color: "#ff8a80",
+                            border: "1px solid #d32f2f"
+                          }}
+                          onClick={() => handleDeleteOrder(ord._id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="7" style={{ textAlign: "center", padding: "20px" }}>
+                    No orders placed yet.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

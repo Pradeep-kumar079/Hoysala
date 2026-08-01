@@ -1,0 +1,448 @@
+.product-detail-page {
+  background-color: var(--hoysala-charcoal);
+  color: var(--hoysala-parchment);
+}
+
+.detail-loading-state,
+.detail-error-state {
+  padding: 150px 24px;
+  text-align: center;
+}
+
+.detail-error-state h2 {
+  font-family: var(--hoysala-font-serif);
+  font-size: 2.2rem;
+  color: var(--hoysala-parchment);
+  margin-bottom: 12px;
+}
+
+.detail-error-state p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  font-family: var(--hoysala-font-sans);
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 6px;
+  background: var(--hoysala-gold-gradient);
+  color: #121214;
+  border: none;
+  cursor: pointer;
+}
+
+.back-to-shop-link {
+  font-family: var(--hoysala-font-sans);
+  background: transparent;
+  border: none;
+  color: var(--hoysala-gold);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 30px;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.back-to-shop-link:hover {
+  transform: translateX(-4px);
+}
+
+/* Detail Section Grid */
+.detail-container-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 24px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+}
+
+.detail-image-box {
+  background: rgba(18, 18, 20, 0.4);
+  border: 1px solid var(--hoysala-border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.detail-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-cat-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-family: var(--hoysala-font-kannada);
+  font-size: 0.85rem;
+  background: rgba(18, 18, 20, 0.85);
+  border: 1px solid var(--hoysala-border);
+  color: var(--hoysala-gold);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+/* Right Detail Content Box */
+.detail-content-box {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.kn-heritage-mark {
+  font-family: var(--hoysala-font-kannada);
+  font-size: 1.2rem;
+  color: var(--hoysala-gold);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.detail-content-box h1 {
+  font-family: var(--hoysala-font-serif);
+  font-size: 2.8rem;
+  color: var(--hoysala-parchment);
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dynamic-price {
+  font-family: var(--hoysala-font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: var(--hoysala-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.price-breakdown {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.product-description-text {
+  font-family: var(--hoysala-font-sans);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(251, 249, 244, 0.8);
+  margin-bottom: 24px;
+}
+
+.divider-line {
+  width: 100%;
+  height: 1px;
+  background: var(--hoysala-border);
+  margin: 20px 0;
+}
+
+/* Customizations Form */
+.customizations-form h3 {
+  font-family: var(--hoysala-font-serif);
+  font-size: 1.25rem;
+  color: var(--hoysala-parchment);
+  margin-bottom: 20px;
+}
+
+.detail-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.detail-form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hoysala-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-form-group input,
+.detail-form-group select,
+.detail-form-group textarea {
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 6px;
+  background: rgba(18, 18, 20, 0.6);
+  border: 1px solid var(--hoysala-border);
+  color: var(--hoysala-parchment);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.detail-form-group input:focus,
+.detail-form-group select:focus,
+.detail-form-group textarea:focus {
+  border-color: var(--hoysala-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+}
+
+.detail-form-group select option {
+  background-color: var(--hoysala-charcoal);
+  color: var(--hoysala-parchment);
+}
+
+/* Quantities and checkout keys */
+.detail-actions-box {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.qty-picker {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--hoysala-border);
+  border-radius: 6px;
+  background: rgba(18, 18, 20, 0.5);
+  overflow: hidden;
+  height: 48px;
+}
+
+.qty-picker button {
+  width: 40px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--hoysala-parchment);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.qty-picker button:hover {
+  background: rgba(251, 249, 244, 0.05);
+}
+
+.qty-picker span {
+  width: 40px;
+  text-align: center;
+  font-family: var(--hoysala-font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cta-buttons-row {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+}
+
+.add-to-cart-cta,
+.buy-now-cta {
+  flex: 1;
+  height: 48px;
+  border-radius: 6px;
+  font-family: var(--hoysala-font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.add-to-cart-cta {
+  background: transparent;
+  border: 1px solid var(--hoysala-border);
+  color: var(--hoysala-gold);
+}
+
+.add-to-cart-cta:hover {
+  background: rgba(212, 175, 55, 0.05);
+  border-color: var(--hoysala-gold);
+}
+
+.buy-now-cta {
+  background: var(--hoysala-gold-gradient);
+  color: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 10px var(--hoysala-gold-glow);
+}
+
+.buy-now-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+  background: linear-gradient(135deg, #ffffff 0%, var(--hoysala-gold) 100%);
+}
+
+.trust-badges-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.badge-item {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .detail-container-section {
+    padding: 60px 16px;
+  }
+  
+  .detail-content-box h1 {
+    font-size: 2.2rem;
+  }
+  
+  .detail-actions-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .cta-buttons-row {
+    width: 100%;
+  }
+  
+  .trust-badges-row {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+/* =========================
+   LOGIN REQUIRED MODAL
+========================= */
+.login-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-modal-card {
+  width: 100%;
+  max-width: 450px;
+  background: #141416;
+  border: 1px solid var(--hoysala-border);
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-lock-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  border: 2px solid var(--hoysala-gold);
+  color: var(--hoysala-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 24px;
+}
+
+.login-modal-card h2 {
+  font-family: var(--hoysala-font-kannada);
+  font-size: 2.2rem;
+  color: var(--hoysala-gold);
+  margin-bottom: 6px;
+}
+
+.login-modal-card h3 {
+  font-family: var(--hoysala-font-serif);
+  font-size: 1.3rem;
+  color: var(--hoysala-parchment);
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.login-modal-card p {
+  font-family: var(--hoysala-font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(251, 249, 244, 0.75);
+  margin-bottom: 32px;
+}
+
+.login-modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-login-btn {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--hoysala-gold-gradient);
+  color: #121214;
+  font-family: var(--hoysala-font-sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-login-btn:hover {
+  background: linear-gradient(135deg, #ffffff 0%, var(--hoysala-gold) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--hoysala-gold-glow);
+}
+
+.modal-cancel-btn {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--hoysala-border);
+  background: transparent;
+  color: rgba(251, 249, 244, 0.6);
+  font-family: var(--hoysala-font-sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-cancel-btn:hover {
+  border-color: var(--hoysala-gold);
+  color: var(--hoysala-gold);
+}
