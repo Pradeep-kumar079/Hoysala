@@ -135,7 +135,7 @@ Please confirm and process my order. Thank you!`;
           </div>
 
           {/* Hamburger Menu Icon for Mobile */}
-          <div className="menu-btn" onClick={toggleMenu}>
+          <div className="nav-hamburger-btn" onClick={toggleMenu}>
             {menuActive ? "✕" : "☰"}
           </div>
 
