@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
+import { API_URL } from "../config";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -52,7 +53,7 @@ const AdminDashboard = () => {
   ====================== */
   const fetchUsers = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/users");
+      const response = await axios.get(`${API_URL}/api/users`);
       setUsers(response.data);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -61,7 +62,7 @@ const AdminDashboard = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/categories");
+      const response = await axios.get(`${API_URL}/api/categories`);
       setCategories(response.data);
     } catch (error) {
       console.error("Error fetching categories:", error);
@@ -70,7 +71,7 @@ const AdminDashboard = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/products");
+      const response = await axios.get(`${API_URL}/api/products`);
       setProducts(response.data);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -79,7 +80,7 @@ const AdminDashboard = () => {
 
   const fetchRevenue = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/revenue");
+      const response = await axios.get(`${API_URL}/api/revenue`);
       const totalRevenue = response.data.total || response.data || 0;
       setRevenue(totalRevenue);
     } catch (error) {
@@ -89,7 +90,7 @@ const AdminDashboard = () => {
 
   const fetchOrders = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/orders");
+      const response = await axios.get(`${API_URL}/api/orders`);
       setOrders(response.data);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -115,7 +116,7 @@ const AdminDashboard = () => {
       formData.append("name", category);
       formData.append("image", categoryImage);
 
-      await axios.post("http://localhost:5000/api/add-category", formData);
+      await axios.post(`${API_URL}/api/add-category`, formData);
       alert("Category Added");
       setCategory("");
       setCategoryImage(null);
@@ -133,7 +134,7 @@ const AdminDashboard = () => {
       formData.append("category", product.category);
       formData.append("image", productImage);
 
-      await axios.post("http://localhost:5000/api/add-product", formData);
+      await axios.post(`${API_URL}/api/add-product`, formData);
       alert("Product Added");
       fetchProducts();
       setProduct({ title: "", price: "", category: "" });
@@ -146,7 +147,7 @@ const AdminDashboard = () => {
   const handleDeleteProduct = async (id) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/delete-product/${id}`);
+      await axios.delete(`${API_URL}/api/delete-product/${id}`);
       alert("Product Deleted");
       fetchProducts();
     } catch (error) {
@@ -170,7 +171,7 @@ const AdminDashboard = () => {
   const handleUpdateProduct = async () => {
     try {
       await axios.put(
-        `http://localhost:5000/api/update-product/${editingProduct._id}`,
+        `${API_URL}/api/update-product/${editingProduct._id}`,
         {
           title: editingProduct.title,
           price: editingProduct.price,
@@ -188,7 +189,7 @@ const AdminDashboard = () => {
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/orders/${orderId}`, {
+      await axios.put(`${API_URL}/api/orders/${orderId}`, {
         status: newStatus
       });
       alert(`Order status updated to ${newStatus}`);
@@ -202,7 +203,7 @@ const AdminDashboard = () => {
   const handleDeleteOrder = async (orderId) => {
     if (!window.confirm("Are you sure you want to delete this order?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/orders/${orderId}`);
+      await axios.delete(`${API_URL}/api/orders/${orderId}`);
       alert("Order deleted successfully");
       fetchOrders();
       fetchRevenue();
@@ -399,7 +400,7 @@ const AdminDashboard = () => {
                 <tr key={prod._id}>
                   <td>
                     <img
-                      src={`http://localhost:5000/uploads/${prod.image}`}
+                      src={`${API_URL}/uploads/${prod.image}`}
                       alt="product"
                       width="60"
                       height="60"

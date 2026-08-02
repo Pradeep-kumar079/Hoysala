@@ -3,6 +3,7 @@ import { createContext, useState, useEffect, useContext } from "react";
 import { signInWithPopup, signOut } from "firebase/auth";
 import { auth, provider } from "../firebase";
 import axios from "axios";
+import { API_URL } from "../config";
 
 const CartContext = createContext();
 
@@ -45,7 +46,7 @@ export const CartProvider = ({ children }) => {
       setUser(userProfile);
 
       /* SAVE USER TO DATABASE */
-      await axios.post("http://localhost:5000/api/save-user", userProfile);
+      await axios.post(`${API_URL}/api/save-user`, userProfile);
       console.log("User saved to MongoDB");
       return userProfile;
     } catch (error) {

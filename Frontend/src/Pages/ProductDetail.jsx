@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../config";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import { useCart } from "../context/CartContext";
@@ -19,7 +20,7 @@ const ProductDetail = () => {
 
   useEffect(() => {
     let ignore = false;
-    axios.get("http://localhost:5000/api/products")
+    axios.get(`${API_URL}/api/products`)
       .then((response) => {
         if (!ignore) {
           const foundProduct = response.data.find((p) => p._id === id);
@@ -152,7 +153,7 @@ const ProductDetail = () => {
           {/* Left: Product Image */}
           <div className="detail-image-box">
             <img
-              src={`http://localhost:5000/uploads/${product.image}`}
+              src={`${API_URL}/uploads/${product.image}`}
               alt={product.title}
               onError={(e) => {
                 e.target.src = "https://via.placeholder.com/500x500?text=No+Image";

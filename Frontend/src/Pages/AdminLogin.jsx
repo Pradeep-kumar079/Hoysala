@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import axios from "axios";
-
+import { API_URL } from "../config";
 import "./AdminLogin.css";
 
 import {
@@ -58,7 +58,7 @@ const AdminLogin = () => {
       const response =
         await axios.post(
 
-          "http://localhost:5000/api/admin/login",
+          `${API_URL}/api/admin/login`,
 
           formData
 
@@ -125,7 +125,7 @@ const AdminLogin = () => {
 
       await axios.post(
 
-        "http://localhost:5000/api/save-user",
+        `${API_URL}/api/save-user`,
 
         {
 

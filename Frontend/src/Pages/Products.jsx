@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../config";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import "./Products.css";
@@ -14,7 +15,7 @@ const Products = () => {
 
   useEffect(() => {
     let ignore = false;
-    axios.get("http://localhost:5000/api/products")
+    axios.get(`${API_URL}/api/products`)
       .then((response) => {
         if (!ignore) {
           setProducts(response.data);
@@ -102,7 +103,7 @@ const Products = () => {
                 >
                   <div className="product-image-wrapper">
                     <img
-                      src={`http://localhost:5000/uploads/${product.image}`}
+                      src={`${API_URL}/uploads/${product.image}`}
                       alt={product.title}
                       className="product-image"
                       onError={(e) => {

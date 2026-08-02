@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import axios from "axios";
+import { API_URL } from "../config";
 
 import { useNavigate } from "react-router-dom";
 
@@ -20,7 +21,7 @@ const Home = () => {
 
   useEffect(() => {
     let ignore = false;
-    axios.get("http://localhost:5000/api/products")
+    axios.get(`${API_URL}/api/products`)
       .then(response => {
         if (!ignore) {
           setProducts(response.data);
@@ -107,7 +108,7 @@ const Home = () => {
 
                 <img
 
-                  src={`http://localhost:5000/uploads/${product.image}`}
+                  src={`${API_URL}/uploads/${product.image}`}
 
                   alt={product.title}
 

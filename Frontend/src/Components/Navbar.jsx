@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Navbar.css";
 import { useCart } from "../context/CartContext";
+import { API_URL } from "../config";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -78,7 +79,7 @@ const Navbar = () => {
         paymentMethod: "Cash on Delivery (COD)"
       };
 
-      const response = await axios.post("http://localhost:5000/api/orders", orderPayload);
+      const response = await axios.post(`${API_URL}/api/orders`, orderPayload);
       const savedOrder = response.data;
 
       // Create WhatsApp message template
@@ -196,7 +197,7 @@ Please confirm and process my order. Thank you!`;
                     cart.map((item) => (
                       <div className="cart-item-card" key={item.cartItemId}>
                         <img
-                          src={`http://localhost:5000/uploads/${item.image}`}
+                          src={`${API_URL}/uploads/${item.image}`}
                           alt={item.title}
                           onError={(e) => {
                             e.target.src = "https://via.placeholder.com/80x80?text=No+Image";
