@@ -559,6 +559,10 @@
 
   .nav-hamburger-btn {
     display: block;
+    font-size: 1.8rem;
+    color: var(--hoysala-parchment);
+    cursor: pointer;
+    z-index: 1002;
   }
 }
 
