@@ -9,7 +9,7 @@ services:
       - key: PORT
         value: 5000
       - key: MONGO_URI
-        placeholder: "Enter MongoDB connection URI (e.g. mongodb+srv://...)"
+        sync: false
       - key: ADMIN_USERNAME
         value: admin
       - key: ADMIN_EMAIL
@@ -23,14 +23,14 @@ services:
       - key: EMAIL_SECURE
         value: false
       - key: EMAIL_USER
-        placeholder: "Enter sender email address"
+        sync: false
       - key: EMAIL_PASS
-        placeholder: "Enter email app password"
+        sync: false
       - key: TWILIO_ACCOUNT_SID
-        placeholder: "Enter Twilio Account SID"
+        sync: false
       - key: TWILIO_AUTH_TOKEN
-        placeholder: "Enter Twilio Auth Token"
+        sync: false
       - key: TWILIO_WHATSAPP_FROM
-        placeholder: "whatsapp:+14155238886"
+        sync: false
       - key: ADMIN_WHATSAPP_TO
         value: "+919353198519"
